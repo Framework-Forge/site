@@ -301,7 +301,11 @@ function LanguageSwitcher() {
 
 function ForgeDocs() {
   const { t, locale } = useI18n();
-  const [currentSection, setCurrentSection] = useState(() => window.location.hash.startsWith('#forge-npwd/') ? 'forge-npwd' : localStorage.getItem('forge-current-section') || 'home');
+  const [currentSection, setCurrentSection] = useState(() => {
+    if (window.location.hash.startsWith('#forge-npwd/')) return 'forge-npwd';
+    if (window.location.hash === '#legacy' || window.location.hash.startsWith('#legacy/')) return 'legacy';
+    return localStorage.getItem('forge-current-section') || 'home';
+  });
   const [uiMenuOpen, setUiMenuOpen] = useState(false);
   const [scriptsMenuOpen, setScriptsMenuOpen] = useState(false);
   const [bridgeMenuOpen, setBridgeMenuOpen] = useState(false);
@@ -314,7 +318,10 @@ function ForgeDocs() {
   const collapsedFlyoutCloseTimer = React.useRef(null);
 
   React.useEffect(() => {
-    const openDeepLink = () => { if (window.location.hash.startsWith('#forge-npwd/')) setCurrentSection('forge-npwd'); };
+    const openDeepLink = () => {
+      if (window.location.hash.startsWith('#forge-npwd/')) setCurrentSection('forge-npwd');
+      else if (window.location.hash === '#legacy' || window.location.hash.startsWith('#legacy/')) setCurrentSection('legacy');
+    };
     window.addEventListener('hashchange', openDeepLink);
     return () => window.removeEventListener('hashchange', openDeepLink);
   }, []);
@@ -341,6 +348,12 @@ function ForgeDocs() {
   React.useEffect(() => {
     setMobileSidebarOpen(false);
     window.scrollTo({ top: 0, behavior: 'auto' });
+
+    if (currentSection === 'legacy' && window.location.hash === '#legacy/install') {
+      requestAnimationFrame(() => {
+        document.getElementById('legacy-install')?.scrollIntoView({ behavior: 'auto', block: 'start' });
+      });
+    }
   }, [currentSection]);
 
   React.useEffect(() => {
@@ -427,7 +440,9 @@ function ForgeDocs() {
   ];
 
   const navigateTo = (section) => {
-    if (section !== 'forge-npwd' && window.location.hash.startsWith('#forge-npwd/')) {
+    if (section === 'legacy') {
+      if (window.location.hash !== '#legacy') window.history.replaceState(null, '', '#legacy');
+    } else if (section !== 'forge-npwd' && (window.location.hash.startsWith('#forge-npwd/') || window.location.hash.startsWith('#legacy'))) {
       window.history.replaceState(null, '', window.location.pathname + window.location.search);
     }
     setCurrentSection(section);
