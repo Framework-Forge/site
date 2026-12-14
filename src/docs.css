@@ -6154,3 +6154,12 @@
 .legacy-recipe-url code{font:11px/1.5 var(--font-mono);overflow-wrap:anywhere;color:var(--space-text-grey)}
 .legacy-recipe-url button{justify-self:start}
 .legacy-recipe-toolbar button,.legacy-recipe-url button{font-size:11px;padding:8px 10px}
+
+/* Compact recipe URL */
+.legacy-recipe-url{margin-top:auto;padding:0;border:0;background:transparent;gap:8px}
+.legacy-recipe-row{display:flex;align-items:center;gap:8px;min-width:0}
+.legacy-recipe-row input{flex:1;min-width:0;width:0;height:42px;box-sizing:border-box;padding:0 12px;border:1px solid var(--space-border-color);border-radius:8px;background:#0b0b0d;color:var(--space-text-grey);font:11px var(--font-mono)}
+.legacy-recipe-row .legacy-recipe-copy{display:grid;place-items:center;flex:0 0 42px;height:42px;padding:0;border:1px solid var(--space-border-color);border-radius:8px;background:#18181b;color:var(--space-text-white);cursor:pointer}
+.legacy-recipe-copy svg{width:18px;height:18px}
+.legacy-recipe-copy:hover,.legacy-recipe-copy:focus-visible{color:var(--space-orange-primary);border-color:var(--space-orange-primary)}
+.legacy-recipe-feedback{font:11px var(--font-mono);color:var(--space-text-grey)}

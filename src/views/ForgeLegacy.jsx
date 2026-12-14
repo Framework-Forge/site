@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import ForgeFlame3D from '../components/ForgeFlame3D';
-import recipeYaml from '../assets/forge-legacy-txadmin.yaml?raw';
 
 const recipeUrl = 'https://raw.githubusercontent.com/Framework-Forge/txadmin-recipe/main/forge-legacy-txadmin.yaml';
 import { useI18n } from '../i18n';
@@ -120,17 +119,17 @@ export default function ForgeLegacy({ onOpenPrElevator, onOpenForgeCrafting, onO
             <p>{locale === 'pt-BR'
               ? 'Para quem prefere o fluxo tradicional do txAdmin usando Remote URL Template e a recipe oficial da Forge Legacy.'
               : 'For administrators who prefer the traditional txAdmin Remote URL Template flow using the official Forge Legacy recipe.'}</p>
-            <div className="legacy-recipe-code">
-              <div className="legacy-recipe-toolbar">
-                <span>forge-legacy-txadmin.yaml</span>
-                <button type="button" className="docs-secondary-button" onClick={() => copyRecipe('yaml', recipeYaml)}>{copyLabel('yaml', locale === 'pt-BR' ? 'Copiar YAML' : 'Copy YAML')}</button>
-              </div>
-              <pre tabIndex={0}><code>{recipeYaml}</code></pre>
-            </div>
             <div className="legacy-recipe-url">
-              <label>Remote URL Template</label>
-              <code>{recipeUrl}</code>
-              <button type="button" className="docs-secondary-button" onClick={() => copyRecipe('url', recipeUrl)}>{copyLabel('url', locale === 'pt-BR' ? 'Copiar URL' : 'Copy URL')}</button>
+              <label htmlFor="legacy-recipe-address">Remote URL Template</label>
+              <div className="legacy-recipe-row">
+                <input id="legacy-recipe-address" readOnly value={recipeUrl} onFocus={event => event.target.select()} />
+                <button type="button" className="legacy-recipe-copy" onClick={() => copyRecipe('url', recipeUrl)} aria-label={copyLabel('url', locale === 'pt-BR' ? 'Copiar URL' : 'Copy URL')} title={copyLabel('url', locale === 'pt-BR' ? 'Copiar URL' : 'Copy URL')}>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    {copyStatus.url === 'ok' ? <path d="m5 12 4 4L19 6" /> : <><rect x="8" y="8" width="12" height="12" rx="2" /><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" /></>}
+                  </svg>
+                </button>
+              </div>
+              {copyStatus.url && <span className="legacy-recipe-feedback" role="status">{copyLabel('url', '')}</span>}
             </div>
           </article>
         </div>
@@ -138,7 +137,6 @@ export default function ForgeLegacy({ onOpenPrElevator, onOpenForgeCrafting, onO
         <div className="legacy-install-direct">
           <span>{locale === 'pt-BR' ? 'Links oficiais' : 'Official links'}</span>
           <a href="https://github.com/Framework-Forge/forge-hub/releases" target="_blank" rel="noreferrer">Forge Hub releases ↗</a>
-          <button type="button" className="docs-secondary-button" onClick={() => copyRecipe('url', recipeUrl)}>{copyLabel('url', locale === 'pt-BR' ? 'Copiar URL da recipe' : 'Copy recipe URL')}</button>
         </div>
 
         <div className="legacy-hub-detail">
