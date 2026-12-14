@@ -6139,3 +6139,18 @@
 @media(max-width:650px){
   .legacy-install-grid,.legacy-hub-feature-grid{grid-template-columns:1fr}
 }
+
+/* Interactive Legacy flame and inline recipe */
+.legacy-logo-shell{min-height:0;background:transparent}
+.legacy-logo-shell .forge-flame-stage{width:100%;border-radius:14px;box-shadow:none}
+.legacy-install-card{min-width:0}
+.legacy-install-card p{flex:0}
+.legacy-install-card--hub .docs-primary-button{margin-top:auto}
+.legacy-recipe-code,.legacy-recipe-url{width:100%;min-width:0;box-sizing:border-box;border:1px solid var(--space-border-color);border-radius:10px;background:#0b0b0d}
+.legacy-recipe-toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:10px;border-bottom:1px solid var(--space-border-color)}
+.legacy-recipe-toolbar span,.legacy-recipe-url label{font:700 10px var(--font-mono);color:var(--space-orange-primary);overflow-wrap:anywhere}
+.legacy-recipe-code pre{margin:0;padding:12px;max-height:260px;overflow:auto;white-space:pre;font:11px/1.65 var(--font-mono);color:var(--space-text-grey);tab-size:2}
+.legacy-recipe-url{margin-top:12px;padding:12px;display:grid;gap:10px}
+.legacy-recipe-url code{font:11px/1.5 var(--font-mono);overflow-wrap:anywhere;color:var(--space-text-grey)}
+.legacy-recipe-url button{justify-self:start}
+.legacy-recipe-toolbar button,.legacy-recipe-url button{font-size:11px;padding:8px 10px}

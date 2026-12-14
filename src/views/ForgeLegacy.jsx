@@ -1,4 +1,8 @@
-import forgeLogo from '../assets/forge_legacy_logo.png';
+import { useState } from 'react';
+import ForgeFlame3D from '../components/ForgeFlame3D';
+import recipeYaml from '../assets/forge-legacy-txadmin.yaml?raw';
+
+const recipeUrl = 'https://raw.githubusercontent.com/Framework-Forge/txadmin-recipe/main/forge-legacy-txadmin.yaml';
 import { useI18n } from '../i18n';
 
 function FeatureIcon({ type }) {
@@ -17,6 +21,16 @@ function FeatureIcon({ type }) {
 
 export default function ForgeLegacy({ onOpenPrElevator, onOpenForgeCrafting, onOpenForgeGym }) {
   const { t, locale } = useI18n();
+  const [copyStatus, setCopyStatus] = useState({});
+  async function copyRecipe(key, value) {
+    try {
+      await navigator.clipboard.writeText(value);
+      setCopyStatus(prev => ({ ...prev, [key]: 'ok' }));
+    } catch {
+      setCopyStatus(prev => ({ ...prev, [key]: 'error' }));
+    }
+  }
+  const copyLabel = (key, label) => copyStatus[key] === 'ok' ? (locale === 'pt-BR' ? 'Copiado!' : 'Copied!') : copyStatus[key] === 'error' ? (locale === 'pt-BR' ? 'Falha ao copiar' : 'Copy failed') : label;
 
   return (
     <div className="legacy-page">
@@ -56,7 +70,7 @@ export default function ForgeLegacy({ onOpenPrElevator, onOpenForgeCrafting, onO
 
         <div className="legacy-hero-card">
           <div className="legacy-logo-shell">
-            <img src={forgeLogo} alt="Forge Legacy" />
+            <ForgeFlame3D />
           </div>
           <div className="legacy-hero-card-copy">
             <span>{t('legacyProjectIdentity')}</span>
@@ -106,16 +120,25 @@ export default function ForgeLegacy({ onOpenPrElevator, onOpenForgeCrafting, onO
             <p>{locale === 'pt-BR'
               ? 'Para quem prefere o fluxo tradicional do txAdmin usando Remote URL Template e a recipe oficial da Forge Legacy.'
               : 'For administrators who prefer the traditional txAdmin Remote URL Template flow using the official Forge Legacy recipe.'}</p>
-            <a className="docs-secondary-button" href="https://github.com/Framework-Forge/txadmin-recipe/blob/main/forge-legacy-txadmin.yaml" target="_blank" rel="noreferrer">
-              {locale === 'pt-BR' ? 'Abrir recipe txAdmin' : 'Open txAdmin recipe'}
-            </a>
+            <div className="legacy-recipe-code">
+              <div className="legacy-recipe-toolbar">
+                <span>forge-legacy-txadmin.yaml</span>
+                <button type="button" className="docs-secondary-button" onClick={() => copyRecipe('yaml', recipeYaml)}>{copyLabel('yaml', locale === 'pt-BR' ? 'Copiar YAML' : 'Copy YAML')}</button>
+              </div>
+              <pre tabIndex={0}><code>{recipeYaml}</code></pre>
+            </div>
+            <div className="legacy-recipe-url">
+              <label>Remote URL Template</label>
+              <code>{recipeUrl}</code>
+              <button type="button" className="docs-secondary-button" onClick={() => copyRecipe('url', recipeUrl)}>{copyLabel('url', locale === 'pt-BR' ? 'Copiar URL' : 'Copy URL')}</button>
+            </div>
           </article>
         </div>
 
         <div className="legacy-install-direct">
           <span>{locale === 'pt-BR' ? 'Links oficiais' : 'Official links'}</span>
           <a href="https://github.com/Framework-Forge/forge-hub/releases" target="_blank" rel="noreferrer">Forge Hub releases ↗</a>
-          <a href="https://github.com/Framework-Forge/txadmin-recipe/blob/main/forge-legacy-txadmin.yaml" target="_blank" rel="noreferrer">forge-legacy-txadmin.yaml ↗</a>
+          <button type="button" className="docs-secondary-button" onClick={() => copyRecipe('url', recipeUrl)}>{copyLabel('url', locale === 'pt-BR' ? 'Copiar URL da recipe' : 'Copy recipe URL')}</button>
         </div>
 
         <div className="legacy-hub-detail">
