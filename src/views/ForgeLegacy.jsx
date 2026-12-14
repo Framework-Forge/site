@@ -16,7 +16,7 @@ function FeatureIcon({ type }) {
 }
 
 export default function ForgeLegacy({ onOpenPrElevator, onOpenForgeCrafting, onOpenForgeGym }) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
 
   return (
     <div className="legacy-page">
@@ -39,6 +39,9 @@ export default function ForgeLegacy({ onOpenPrElevator, onOpenForgeCrafting, onO
             >
               {t('legacyProjectGithub')}
             </a>
+            <a className="docs-secondary-button" href="#legacy/install">
+              {locale === 'pt-BR' ? 'Instalar Forge Legacy' : 'Install Forge Legacy'}
+            </a>
             <a className="docs-secondary-button" href="#legacy-framework">
               {t('legacyProjectExplore')}
             </a>
@@ -59,6 +62,83 @@ export default function ForgeLegacy({ onOpenPrElevator, onOpenForgeCrafting, onO
             <span>{t('legacyProjectIdentity')}</span>
             <strong>Forge Legacy</strong>
             <p>{t('legacyProjectIdentityDesc')}</p>
+          </div>
+        </div>
+      </section>
+
+
+      <section className="docs-section legacy-install-section" id="legacy-install">
+        <div className="docs-section-heading">
+          <span>01</span>
+          <div>
+            <p>{locale === 'pt-BR' ? 'Instalação oficial' : 'Official installation'}</p>
+            <h2>{locale === 'pt-BR' ? 'Escolha como instalar e administrar sua Forge Legacy.' : 'Choose how to install and manage Forge Legacy.'}</h2>
+          </div>
+        </div>
+
+        <div className="docs-prose legacy-install-lead">
+          <p>{locale === 'pt-BR'
+            ? 'Use a recipe do txAdmin para um deploy tradicional ou o Forge Hub para uma experiência integrada de instalação, configuração e administração do servidor.'
+            : 'Use the txAdmin recipe for a traditional deployment or Forge Hub for an integrated installation, configuration and server-management experience.'}</p>
+        </div>
+
+        <div className="legacy-install-grid">
+          <article className="legacy-install-card legacy-install-card--hub">
+            <div className="legacy-install-card-top">
+              <span className="legacy-install-icon">FH</span>
+              <span className="legacy-install-badge">{locale === 'pt-BR' ? 'Recomendado' : 'Recommended'}</span>
+            </div>
+            <h3>Forge Hub</h3>
+            <p>{locale === 'pt-BR'
+              ? 'Aplicativo desktop da Forge que automatiza a criação e configuração do servidor e continua útil depois do deploy como central administrativa.'
+              : 'Forge desktop application that automates server creation/configuration and remains useful after deployment as an administration center.'}</p>
+            <a className="docs-primary-button" href="https://github.com/Framework-Forge/forge-hub/releases" target="_blank" rel="noreferrer">
+              {locale === 'pt-BR' ? 'Baixar Forge Hub' : 'Download Forge Hub'}
+            </a>
+          </article>
+
+          <article className="legacy-install-card">
+            <div className="legacy-install-card-top">
+              <span className="legacy-install-icon">TX</span>
+              <span className="legacy-install-badge legacy-install-badge--neutral">{locale === 'pt-BR' ? 'Instalação direta' : 'Direct install'}</span>
+            </div>
+            <h3>{locale === 'pt-BR' ? 'Recipe txAdmin' : 'txAdmin Recipe'}</h3>
+            <p>{locale === 'pt-BR'
+              ? 'Para quem prefere o fluxo tradicional do txAdmin usando Remote URL Template e a recipe oficial da Forge Legacy.'
+              : 'For administrators who prefer the traditional txAdmin Remote URL Template flow using the official Forge Legacy recipe.'}</p>
+            <a className="docs-secondary-button" href="https://github.com/Framework-Forge/txadmin-recipe/blob/main/forge-legacy-txadmin.yaml" target="_blank" rel="noreferrer">
+              {locale === 'pt-BR' ? 'Abrir recipe txAdmin' : 'Open txAdmin recipe'}
+            </a>
+          </article>
+        </div>
+
+        <div className="legacy-install-direct">
+          <span>{locale === 'pt-BR' ? 'Links oficiais' : 'Official links'}</span>
+          <a href="https://github.com/Framework-Forge/forge-hub/releases" target="_blank" rel="noreferrer">Forge Hub releases ↗</a>
+          <a href="https://github.com/Framework-Forge/txadmin-recipe/blob/main/forge-legacy-txadmin.yaml" target="_blank" rel="noreferrer">forge-legacy-txadmin.yaml ↗</a>
+        </div>
+
+        <div className="legacy-hub-detail">
+          <div>
+            <span>FORGE HUB</span>
+            <h3>{locale === 'pt-BR' ? 'Uma central para administrar seu servidor Forge.' : 'One center to manage your Forge server.'}</h3>
+            <p>{locale === 'pt-BR'
+              ? 'O Hub reduz a quantidade de programas separados que o administrador precisa manter abertos e concentra instalação, operação, monitoramento e manutenção.'
+              : 'Hub reduces the number of separate programs administrators need to keep open by centralizing installation, operation, monitoring and maintenance.'}</p>
+          </div>
+          <div className="legacy-hub-feature-grid">
+            {[
+              locale === 'pt-BR' ? 'Criar e configurar projetos Forge' : 'Create and configure Forge projects',
+              locale === 'pt-BR' ? 'Iniciar, parar e reiniciar o FXServer' : 'Start, stop and restart FXServer',
+              locale === 'pt-BR' ? 'Console e comandos em tempo real' : 'Real-time console and commands',
+              locale === 'pt-BR' ? 'Analytics, hitches e jogadores conectados' : 'Analytics, hitches and connected players',
+              locale === 'pt-BR' ? 'Monitorar CPU, RAM, disco e saúde do processo' : 'Monitor CPU, RAM, disk and process health',
+              locale === 'pt-BR' ? 'Auto-Recovery do FXServer' : 'FXServer Auto-Recovery',
+              locale === 'pt-BR' ? 'Gerenciar resources e editar configurações' : 'Manage resources and edit configuration',
+              locale === 'pt-BR' ? 'Loja de scripts Forge e da comunidade' : 'Forge and community script store',
+              locale === 'pt-BR' ? 'Consultar releases e atualizações' : 'Check releases and updates',
+              locale === 'pt-BR' ? 'Instaladores e ferramentas do ambiente FiveM' : 'FiveM environment installers and tools',
+            ].map((feature) => <div key={feature}><span>✓</span><p>{feature}</p></div>)}
           </div>
         </div>
       </section>
