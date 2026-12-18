@@ -339,7 +339,8 @@ export default function ForgeFlame3D() {
     };
 
     resize();
-    window.addEventListener('resize', resize);
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let visible = true;
     canvas.addEventListener('pointermove', onMove);
     canvas.addEventListener('pointerleave', onLeave);
 
@@ -349,7 +350,7 @@ export default function ForgeFlame3D() {
     const draw = (now) => {
       resize();
 
-      const t = (now - start) / 1000;
+      const t = reduced.matches ? 0 : (now - start) / 1000;
       pointer.current.x += (target.current.x - pointer.current.x) * 0.045;
       pointer.current.y += (target.current.y - pointer.current.y) * 0.045;
 
@@ -376,14 +377,27 @@ export default function ForgeFlame3D() {
       gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, lineBuffer);
       gl.drawElements(gl.LINES, geometry.lineIndices.length, gl.UNSIGNED_SHORT, 0);
 
-      frame = requestAnimationFrame(draw);
+      if (!reduced.matches && visible) frame = requestAnimationFrame(draw);
     };
 
-    frame = requestAnimationFrame(draw);
+    const refresh = () => {
+      cancelAnimationFrame(frame);
+      if (visible) frame = requestAnimationFrame(draw);
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      refresh();
+    });
+    observer.observe(canvas);
+    reduced.addEventListener('change', refresh);
+    window.addEventListener('resize', refresh);
+    refresh();
 
     return () => {
       cancelAnimationFrame(frame);
-      window.removeEventListener('resize', resize);
+      observer.disconnect();
+      reduced.removeEventListener('change', refresh);
+      window.removeEventListener('resize', refresh);
       canvas.removeEventListener('pointermove', onMove);
       canvas.removeEventListener('pointerleave', onLeave);
       gl.deleteBuffer(positionBuffer);

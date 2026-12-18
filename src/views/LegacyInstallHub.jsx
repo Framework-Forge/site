@@ -1,6 +1,7 @@
+import HubEditions from '../components/HubEditions';
 import { useI18n } from '../i18n';
 
-const HUB_RELEASES = 'https://github.com/Framework-Forge/forge-hub/releases';
+
 const TXADMIN_RECIPE = 'https://github.com/Framework-Forge/txadmin-recipe/blob/main/forge-legacy-txadmin.yaml';
 const TXADMIN_RAW = 'https://raw.githubusercontent.com/Framework-Forge/txadmin-recipe/main/forge-legacy-txadmin.yaml';
 
@@ -102,20 +103,8 @@ export default function LegacyInstallHub() {
         <p>{t.lead}</p>
       </div>
 
-      <div className="legacy-install-options">
-        <article className="legacy-install-card legacy-install-card--hub">
-          <div className="legacy-install-card-top">
-            <span className="legacy-install-badge">{t.recommended}</span>
-            <span className="legacy-install-icon">FH</span>
-          </div>
-          <h3>{t.hubTitle}</h3>
-          <p>{t.hubText}</p>
-          <div className="legacy-install-actions">
-            <a className="legacy-install-primary" href={HUB_RELEASES} target="_blank" rel="noreferrer">{t.hubButton} ↗</a>
-            <small>{t.hubRelease}</small>
-          </div>
-        </article>
-
+      <HubEditions pt={locale === 'pt-BR'} />
+      <div className="legacy-tx-option">
         <article className="legacy-install-card">
           <div className="legacy-install-card-top">
             <span className="legacy-install-kicker">TXADMIN</span>

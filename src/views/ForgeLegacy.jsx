@@ -1,3 +1,4 @@
+import HubEditions from '../components/HubEditions';
 import { useState } from 'react';
 import ForgeFlame3D from '../components/ForgeFlame3D';
 
@@ -44,16 +45,16 @@ export default function ForgeLegacy({ onOpenPrElevator, onOpenForgeCrafting, onO
           <p className="legacy-hero-lead">{t('legacyProjectLead')}</p>
 
           <div className="legacy-hero-actions">
+            <a className="docs-primary-button" href="#legacy/install" onClick={() => document.getElementById('legacy-install')?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })}>
+              {locale === 'pt-BR' ? 'Baixar Hub ou Advanced' : 'Download Hub or Advanced'}
+            </a>
             <a
-              className="docs-primary-button"
+              className="docs-secondary-button"
               href="https://github.com/Framework-Forge"
               target="_blank"
               rel="noreferrer"
             >
               {t('legacyProjectGithub')}
-            </a>
-            <a className="docs-secondary-button" href="#legacy/install">
-              {locale === 'pt-BR' ? 'Instalar Forge Legacy' : 'Install Forge Legacy'}
             </a>
             <a className="docs-secondary-button" href="#legacy-framework">
               {t('legacyProjectExplore')}
@@ -82,34 +83,16 @@ export default function ForgeLegacy({ onOpenPrElevator, onOpenForgeCrafting, onO
 
       <section className="docs-section legacy-install-section" id="legacy-install">
         <div className="docs-section-heading">
-          <span>01</span>
+          <span>↓</span>
           <div>
             <p>{locale === 'pt-BR' ? 'Instalação oficial' : 'Official installation'}</p>
-            <h2>{locale === 'pt-BR' ? 'Escolha como instalar e administrar sua Forge Legacy.' : 'Choose how to install and manage Forge Legacy.'}</h2>
+            <h2>{locale === 'pt-BR' ? 'Escolha sua versão do Forge Hub' : 'Choose your Forge Hub edition'}</h2>
           </div>
         </div>
 
-        <div className="docs-prose legacy-install-lead">
-          <p>{locale === 'pt-BR'
-            ? 'Use a recipe do txAdmin para um deploy tradicional ou o Forge Hub para uma experiência integrada de instalação, configuração e administração do servidor.'
-            : 'Use the txAdmin recipe for a traditional deployment or Forge Hub for an integrated installation, configuration and server-management experience.'}</p>
-        </div>
+        <HubEditions pt={locale === 'pt-BR'} />
 
-        <div className="legacy-install-grid">
-          <article className="legacy-install-card legacy-install-card--hub">
-            <div className="legacy-install-card-top">
-              <span className="legacy-install-icon">FH</span>
-              <span className="legacy-install-badge">{locale === 'pt-BR' ? 'Recomendado' : 'Recommended'}</span>
-            </div>
-            <h3>Forge Hub</h3>
-            <p>{locale === 'pt-BR'
-              ? 'Aplicativo desktop da Forge que automatiza a criação e configuração do servidor e continua útil depois do deploy como central administrativa.'
-              : 'Forge desktop application that automates server creation/configuration and remains useful after deployment as an administration center.'}</p>
-            <a className="docs-primary-button" href="https://github.com/Framework-Forge/forge-hub/releases" target="_blank" rel="noreferrer">
-              {locale === 'pt-BR' ? 'Baixar Forge Hub' : 'Download Forge Hub'}
-            </a>
-          </article>
-
+        <div className="legacy-tx-option">
           <article className="legacy-install-card">
             <div className="legacy-install-card-top">
               <span className="legacy-install-icon">TX</span>
