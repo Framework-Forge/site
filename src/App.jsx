@@ -1,3 +1,4 @@
+import ScreenShareLink from './components/ScreenShareLink';
 import React, { useState } from 'react';
 import { NotificationProvider } from './components/NotificationCenter';
 import ComponentShowcase from './views/ComponentShowcase';
@@ -797,6 +798,7 @@ function ForgeDocs() {
           <div className="showcase-menu-group">
             <h3 className="showcase-menu-title">{t('tools')}</h3>
             <ul className="showcase-menu-list">
+              <li><ScreenShareLink sidebar /></li>
               <li
                 className="docs-flyout-host"
                 onMouseEnter={(event) => scheduleCollapsedFlyout('bridge', event)}

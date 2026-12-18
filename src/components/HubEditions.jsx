@@ -5,7 +5,8 @@ const standardVersion = '1.1.31';
 const advancedVersion = '1.0.0';
 const advancedTag = 'advanced-v' + advancedVersion;
 const releases = 'https://github.com/Framework-Forge/forge-hub/releases';
-const agent = releases + '/download/' + advancedTag + '/Forge-Hub-Advanced-Agent-';
+const advancedReleases = 'https://github.com/Framework-Forge/forge-hub-advanced-releases/releases';
+const agent = advancedReleases + '/latest/download/';
 
 function Glyph({ name }) {
   const paths = {
@@ -22,7 +23,8 @@ function Edition({ advanced, pt }) {
   const name = advanced ? 'Forge Hub Advanced' : 'Forge Hub';
   const tag = advanced ? advancedTag : standardVersion;
   const version = advanced ? advancedVersion : standardVersion;
-  const asset = releases + '/download/' + tag + '/';
+  const channel = advanced ? advancedReleases : releases;
+  const asset = channel + '/download/' + tag + '/';
   const setup = (advanced ? 'Forge-Hub-Advanced-' : 'Forge.Project_') + version + '_x64-setup.zip';
   const portable = (advanced ? 'Forge-Hub-Advanced-' : 'ForgeHub-') + version + '-Portable.zip';
   const label = advanced ? (pt ? 'Várias cidades e VPS' : 'Multiple servers & VPS') : (pt ? 'Recomendado para começar' : 'Recommended for beginners');
@@ -37,7 +39,7 @@ function Edition({ advanced, pt }) {
       <div className="edition-meta">
         <span>Windows x64</span>
         <a href={asset + portable} aria-label={name + ' portable'}>{pt ? 'Portátil' : 'Portable'}</a>
-        <a href={releases + '/tag/' + tag} aria-label={name + ' v' + version} target="_blank" rel="noreferrer">v{version} ↗</a>
+        <a href={channel + '/tag/' + tag} aria-label={name + ' v' + version} target="_blank" rel="noreferrer">v{version} ↗</a>
       </div>
     </article>
   );
@@ -47,11 +49,11 @@ function Tour({ pt }) {
   const [index, setIndex] = useState(0);
   const touch = useRef(null);
   const slides = pt ? [
-    ['Controle sua VPS pelo PC', 'Instale o Advanced no PC e o agente na máquina da base. Em Central de cidades, clique em Vincular máquina e digite o código no agente.'],
+    ['Controle sua VPS pelo PC', 'Baixe o agente abaixo e execute na VPS. No Advanced, abra Central de cidades, clique em Vincular máquina e digite o código na VPS.'],
     ['Alterne entre cidades', 'Cadastre cada base em sua própria pasta, com uma porta diferente na mesma máquina. Escolha a cidade na central para ver a lotação, consultar os logs ou reiniciar o servidor.'],
     ['Compartilhe o acesso', 'Defina quem pode acompanhar ou operar cada cidade. Para consultar pelo celular, gere um código em Acesso móvel. A sessão dura uma hora.'],
   ] : [
-    ['Manage your VPS from your PC', 'Install Advanced on your PC and the agent on the host running your server. Open Central de cidades, choose Vincular máquina and enter the code in the agent.'],
+    ['Manage your VPS from your PC', 'Download the agent below and run it on your VPS. In Advanced, open Central de cidades and select Vincular máquina. Enter the code on the VPS.'],
     ['Switch between servers', 'Register separate folders and use a different port for each server on the same host. Select a server to see player counts, review logs or restart it.'],
     ['Share access', 'Choose who can view or operate each server. To check in from a phone, generate a code in Acesso móvel. Mobile sessions last one hour.'],
   ];
@@ -87,7 +89,9 @@ function Tour({ pt }) {
         </div>
         <div className="edition-meta">
           <span>{pt ? 'Agente para VPS' : 'VPS agent'} · x64</span>
-          {['Windows', 'Linux'].map(os => <a key={os} href={agent + os + '-x64.zip'}>{os} ↓</a>)}
+          <a href={agent + 'forge-agent.exe'}>Windows .exe ↓</a>
+          <a href={agent + 'forge-agent'}>Linux ↓</a>
+          <a href={advancedReleases + '/latest'} target="_blank" rel="noreferrer">{pt ? 'ZIP e guia' : 'ZIP & guide'} ↗</a>
         </div>
       </div>
     </section>

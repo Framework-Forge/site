@@ -1,3 +1,4 @@
+import ScreenShareLink from '../components/ScreenShareLink';
 import HubEditions from '../components/HubEditions';
 import { useState } from 'react';
 import ForgeFlame3D from '../components/ForgeFlame3D';
@@ -119,7 +120,9 @@ export default function ForgeLegacy({ onOpenPrElevator, onOpenForgeCrafting, onO
 
         <div className="legacy-install-direct">
           <span>{locale === 'pt-BR' ? 'Links oficiais' : 'Official links'}</span>
+          <ScreenShareLink compact />
           <a href="https://github.com/Framework-Forge/forge-hub/releases" target="_blank" rel="noreferrer">Forge Hub releases ↗</a>
+          <a href="https://github.com/Framework-Forge/forge-hub-advanced-releases/releases" target="_blank" rel="noreferrer">Forge Hub Advanced releases ↗</a>
         </div>
 
         <div className="legacy-hub-detail">

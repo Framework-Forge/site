@@ -1,3 +1,4 @@
+import ScreenShareLink from '../components/ScreenShareLink';
 import ForgeFlame3D from '../components/ForgeFlame3D';
 import { useI18n } from '../i18n';
 
@@ -31,6 +32,7 @@ export default function About({ onOpenUIKit, onOpenPrBridge, onOpenLegacy }) {
             <button type="button" className="docs-primary-button" onClick={onOpenUIKit}>
               {t('explore')}
             </button>
+            <ScreenShareLink />
             <a
               className="docs-secondary-button"
               href="https://github.com/Framework-Forge"

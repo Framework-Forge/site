@@ -6163,3 +6163,10 @@
 .legacy-recipe-copy svg{width:18px;height:18px}
 .legacy-recipe-copy:hover,.legacy-recipe-copy:focus-visible{color:var(--space-orange-primary);border-color:var(--space-orange-primary)}
 .legacy-recipe-feedback{font:11px var(--font-mono);color:var(--space-text-grey)}
+
+/* Forge Tela */
+.forge-screen-link { text-decoration: none; }
+.forge-screen-link svg, .forge-screen-link span[aria-hidden] { color: var(--space-orange-light); }
+.docs-secondary-button.forge-screen-link { gap: 9px; border-color: #78401c; background: #ff7a1a0c; }
+.docs-secondary-button.forge-screen-link:hover { background: #ff7a1a19; border-color: var(--space-orange-primary); }
+.forge-screen-link:focus-visible { outline: 2px solid var(--space-orange-primary); outline-offset: 3px; }
