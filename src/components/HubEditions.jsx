@@ -29,7 +29,7 @@ function Edition({ advanced, pt }) {
   const portable = (advanced ? 'Forge-Hub-Advanced-' : 'ForgeHub-') + version + '-Portable.zip';
   const label = advanced ? (pt ? 'Várias cidades e VPS' : 'Multiple servers & VPS') : (pt ? 'Recomendado para começar' : 'Recommended for beginners');
   return (
-    <article className={'edition' + (advanced ? ' edition-advanced' : '')}>
+    <article id={advanced ? 'legacy-advanced' : undefined} className={'edition' + (advanced ? ' edition-advanced' : '')}>
       <div className="edition-label"><Glyph name={advanced ? 'remote' : 'local'} />{label}</div>
       <h3>Forge Hub{advanced && <em> Advanced</em>}</h3>
       <p>{advanced

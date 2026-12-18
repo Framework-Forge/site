@@ -1,3 +1,4 @@
+import Highlights from './components/Highlights';
 import ScreenShareLink from './components/ScreenShareLink';
 import React, { useState } from 'react';
 import { NotificationProvider } from './components/NotificationCenter';
@@ -350,11 +351,17 @@ function ForgeDocs() {
     setMobileSidebarOpen(false);
     window.scrollTo({ top: 0, behavior: 'auto' });
 
-    if (currentSection === 'legacy' && window.location.hash === '#legacy/install') {
-      requestAnimationFrame(() => {
-        document.getElementById('legacy-install')?.scrollIntoView({ behavior: 'auto', block: 'start' });
-      });
-    }
+    if (currentSection !== 'legacy') return;
+    const scrollToDownload = () => {
+      const id = { '#legacy/install': 'legacy-install', '#legacy/advanced': 'legacy-advanced' }[window.location.hash];
+      if (id) document.getElementById(id)?.scrollIntoView({ block: 'start' });
+    };
+    const frame = requestAnimationFrame(scrollToDownload);
+    window.addEventListener('hashchange', scrollToDownload);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('hashchange', scrollToDownload);
+    };
   }, [currentSection]);
 
   React.useEffect(() => {
@@ -925,6 +932,7 @@ function ForgeDocs() {
           </div>
         </aside>
 
+        <Highlights />
         <main className="showcase-content docs-content">
           {currentSection === 'home' && (
             <About

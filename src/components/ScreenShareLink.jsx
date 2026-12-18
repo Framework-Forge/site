@@ -7,10 +7,10 @@ const labels = {
   fr: ['Partager l’écran', 'Créer ou rejoindre un salon dans un nouvel onglet'],
 };
 
-export default function ScreenShareLink({ sidebar = false, compact = false }) {
+export default function ScreenShareLink({ sidebar = false, compact = false, top = false }) {
   const { locale } = useI18n();
   const [label, hint] = labels[locale] || labels.en;
-  const style = sidebar ? 'showcase-menu-item docs-menu-button' : compact ? '' : 'docs-secondary-button';
+  const style = sidebar ? 'showcase-menu-item docs-menu-button' : (compact || top) ? '' : 'docs-secondary-button';
   return (
     <a className={style + ' forge-screen-link'}
        href="https://forgie.srv2261977.hstgr.cloud/tela"
