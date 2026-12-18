@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import './hub-editions.css';
 
-const standardVersion = '1.1.30';
+const standardVersion = '1.1.31';
 const advancedVersion = '1.0.0';
 const advancedTag = 'advanced-v' + advancedVersion;
 const releases = 'https://github.com/Framework-Forge/forge-hub/releases';
