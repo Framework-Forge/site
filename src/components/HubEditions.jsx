@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import './hub-editions.css';
 
 const standardVersion = '1.1.31';
-const advancedVersion = '1.0.0';
+const advancedVersion = '1.0.1';
 const advancedTag = 'advanced-v' + advancedVersion;
 const releases = 'https://github.com/Framework-Forge/forge-hub/releases';
 const advancedReleases = 'https://github.com/Framework-Forge/forge-hub-advanced-releases/releases';
@@ -49,11 +49,11 @@ function Tour({ pt }) {
   const [index, setIndex] = useState(0);
   const touch = useRef(null);
   const slides = pt ? [
-    ['Controle sua VPS pelo PC', 'Baixe o agente abaixo e execute na VPS. No Advanced, abra Central de cidades, clique em Vincular máquina e digite o código na VPS.'],
+    ['Controle sua VPS pelo PC', 'No Advanced, abra Central de cidades e clique em Baixar agente. Execute o agente na VPS. No PC, clique em Vincular máquina e digite o código na VPS.'],
     ['Alterne entre cidades', 'Cadastre cada base em sua própria pasta, com uma porta diferente na mesma máquina. Escolha a cidade na central para ver a lotação, consultar os logs ou reiniciar o servidor.'],
     ['Compartilhe o acesso', 'Defina quem pode acompanhar ou operar cada cidade. Para consultar pelo celular, gere um código em Acesso móvel. A sessão dura uma hora.'],
   ] : [
-    ['Manage your VPS from your PC', 'Download the agent below and run it on your VPS. In Advanced, open Central de cidades and select Vincular máquina. Enter the code on the VPS.'],
+    ['Manage your VPS from your PC', 'In Advanced, open Central de cidades and select Baixar agente. Run the agent on your VPS. Select Vincular máquina on your PC and enter the code on the VPS.'],
     ['Switch between servers', 'Register separate folders and use a different port for each server on the same host. Select a server to see player counts, review logs or restart it.'],
     ['Share access', 'Choose who can view or operate each server. To check in from a phone, generate a code in Acesso móvel. Mobile sessions last one hour.'],
   ];
