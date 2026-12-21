@@ -7,10 +7,10 @@ const labels = {
   fr: ['Partager l’écran', 'Créer ou rejoindre un salon dans un nouvel onglet'],
 };
 
-export default function ScreenShareLink({ sidebar = false, compact = false, top = false, digital = false }) {
+export default function ScreenShareLink({ sidebar = false, compact = false, top = false }) {
   const { locale } = useI18n();
   const [screen, hint] = labels[locale] || labels.en;
-  const label = digital ? {'pt-BR':'Compartilhamento digital',en:'Digital sharing',es:'Compartir pantalla',fr:'Partage d’écran'}[locale] : screen;
+  const label = 'Forge ScreenShare';
   const style = sidebar ? 'showcase-menu-item docs-menu-button' : (compact || top) ? '' : 'docs-secondary-button';
   return (
     <a className={style + ' forge-screen-link'}

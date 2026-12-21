@@ -63,7 +63,7 @@ export function ForgeNav({ section, language }) {
       <a className="fg-wordmark" href="#inicio"><img src={logo} alt=""/>Forge <span>Project</span></a>
       <nav id="fx-links" className={open?'fx-open':''}>
         {links.map(([id,label])=><a key={id} href={'#'+id} aria-current={active===id?'location':undefined}>{label}</a>)}
-        <ScreenShareLink top digital/>
+        <ScreenShareLink top />
       </nav>
       {language}
       <a className="fg-discord-link" href="#discord" aria-current={community?'location':undefined} aria-label="Discord"><DiscordIcon/><span>Discord</span></a>
