@@ -1,4 +1,6 @@
-import React, { useEffect, useState } from 'react';
+import {groups} from '../data/uiGroups';
+import { useWords } from '../useWords';
+import React, { useState } from 'react';
 import CodeBox from '../components/CodeBox';
 import { NotificationDemo } from '../components/NotificationCenter';
 
@@ -95,13 +97,6 @@ import BarChart from '../components/ui/BarChart';
 import Sparkline from '../components/ui/Sparkline';
 import forgeboxMascotAvatar from '../assets/forgebox_mascot_avatar.jpg';
 
-const groups = [
-  { title: 'Atoms', items: [['avatar', 'Avatar'], ['icons', 'Icones'], ['button', 'Button'], ['badge', 'Badge'], ['forms', 'Inputs'], ['forms-advanced', 'Novos Forms'], ['feedback', 'Feedback'], ['feedback-advanced', 'Novos Feedback']] },
-  { title: 'Molecules', items: [['actions', 'Acoes'], ['register-context', 'RegisterContext'], ['floating-context', 'ContextMenu'], ['input-dialog', 'InputDialog'], ['search', 'Search'], ['pickers', 'Pickers'], ['overlays', 'Overlays'], ['content', 'Content']] },
-  { title: 'HUD', items: [['vitals', 'PlayerVitals'], ['nitro', 'NitroBar'], ['drift', 'DriftPoints'], ['gear', 'GearDisplay'], ['gauges', 'Gauges'], ['shapes', 'Shapes'], ['game', 'Game UI']] },
-  { title: 'Organisms', items: [['topbar', 'Topbar'], ['layout', 'Sidebar/Layout'], ['navigation', 'Navigation/Layout'], ['data-viz', 'Data Viz'], ['calendar', 'Calendar'], ['table', 'Table'], ['frames', 'Frames/Stream'], ['notifications', 'Notifications']] }
-];
-
 const users = [
   { id: 1, name: 'Spacer Dev', src: forgeboxMascotAvatar, status: 'online', glow: true },
   { id: 2, name: 'Felipe Rocha', status: 'away' },
@@ -112,7 +107,7 @@ const users = [
 
 function Story({ title, description, children, snippets, minHeight = 220 }) {
   return (
-    <section style={{ borderTop: '1px solid var(--space-border-color)', paddingTop: 28 }}>
+    <section className="fx-story" style={{ borderTop: '1px solid var(--space-border-color)', paddingTop: 28 }}>
       <h2 style={{ margin: 0, color: 'var(--space-text-white)', fontSize: 22, fontFamily: 'var(--font-heading)' }}>{title}</h2>
       {description && <p style={{ margin: '8px 0 14px', color: 'var(--space-text-grey)', fontSize: 14, lineHeight: 1.6 }}>{description}</p>}
       <div style={{ minHeight, background: 'var(--space-bg-darkest)', border: '1px solid var(--space-border-color)', borderRadius: 8, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 18, flexWrap: 'wrap', padding: 24, overflow: 'auto', boxSizing: 'border-box' }}>
@@ -126,7 +121,7 @@ function Story({ title, description, children, snippets, minHeight = 220 }) {
 function Page({ title, description, children }) {
   return (
     <div style={{ width: '100%', maxWidth: 1040, margin: '0 auto', padding: '30px 0 72px', boxSizing: 'border-box' }}>
-      <p style={{ margin: '0 0 10px', color: 'var(--space-orange-primary)', fontSize: 11, textTransform: 'uppercase', letterSpacing: 2, fontWeight: 800 }}>Docs</p>
+
       <h1 style={{ margin: 0, color: 'var(--space-text-white)', fontSize: 36, fontFamily: 'var(--font-heading)' }}>{title}</h1>
       <p style={{ margin: '12px 0 34px', color: 'var(--space-text-grey)', fontSize: 15, lineHeight: 1.7, maxWidth: 780 }}>{description}</p>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 32 }}>{children}</div>
@@ -138,18 +133,11 @@ function Swatch({ color }) {
   return <div style={{ width: 34, height: 34, borderRadius: 8, background: color, border: '1px solid var(--space-border-color)' }} />;
 }
 
-export default function ComponentShowcase({ initialGroup = 'atoms' }) {
-  const resolveInitialDoc = (groupId) => {
-    const normalized = String(groupId || 'atoms').toLowerCase();
-    const group = groups.find((item) => item.title.toLowerCase() === normalized);
-    return group?.items?.[0]?.[0] || 'avatar';
-  };
-
-  const [activeDoc, setActiveDoc] = useState(() => {
-    const saved = localStorage.getItem('forge-ui-active-doc');
-    if (saved && groups.some((group) => group.items.some(([id]) => id === saved))) return saved;
-    return resolveInitialDoc(initialGroup);
-  });
+export default function ComponentShowcase({doc, prefix=''}) {
+  const w=useWords();
+  const [filter,setFilter]=useState('');
+  const [grid,setGrid]=useState(true);
+  const activeDoc=groups.some(g=>g.items.some(([id])=>id===doc))?doc:'avatar';
   const [toggleVal, setToggleVal] = useState(true);
   const [checkVal, setCheckVal] = useState(true);
   const [radioVal, setRadioVal] = useState('opcao1');
@@ -193,20 +181,6 @@ export default function ComponentShowcase({ initialGroup = 'atoms' }) {
   const [contextAccent, setContextAccent] = useState('#FF7A1A');
   const [floatingOpacity, setFloatingOpacity] = useState(0.86);
   const [floatingBlur, setFloatingBlur] = useState(10);
-
-  useEffect(() => {
-    const group = groups.find((item) => item.title.toLowerCase() === String(initialGroup || 'atoms').toLowerCase());
-    const belongsToGroup = group?.items?.some(([id]) => id === activeDoc);
-    if (!belongsToGroup) setActiveDoc(resolveInitialDoc(initialGroup));
-  }, [initialGroup]);
-
-  useEffect(() => {
-    localStorage.setItem('forge-ui-active-doc', activeDoc);
-  }, [activeDoc]);
-
-  useEffect(() => {
-    document.querySelector('.showcase-content')?.scrollTo({ top: 0, behavior: 'smooth' });
-  }, [activeDoc]);
 
   const tableHeaders = ['ID', 'Nome', 'Cargo', 'Status'];
   const tableData = [
@@ -968,78 +942,23 @@ export default function ComponentShowcase({ initialGroup = 'atoms' }) {
   const activeGroup = groups.find((group) => group.items.some(([id]) => id === activeDoc)) || groups[0];
   const activeTitle = activeGroup.items.find(([id]) => id === activeDoc)?.[1] || 'Docs';
 
-  return (
-    <div style={{ minHeight: 'calc(100vh - 70px)', background: 'var(--space-bg-dark)', color: 'var(--space-text-white)' }}>
-      <div style={{ maxWidth: 1040, margin: '0 auto', padding: '0 0 8px', boxSizing: 'border-box' }}>
-        <header style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 20, paddingBottom: 18, borderBottom: '1px solid var(--space-border-color)' }}>
-          <div>
-            <p style={{ margin: '0 0 8px', color: 'var(--space-orange-primary)', fontSize: 11, textTransform: 'uppercase', letterSpacing: 2, fontWeight: 800 }}>Forgebox UI Kit</p>
-            <h1 style={{ margin: 0, color: 'var(--space-text-white)', fontFamily: 'var(--font-heading)', fontSize: 30, lineHeight: 1.1 }}>Componentes de UI</h1>
-            <p style={{ margin: '8px 0 0', color: 'var(--space-text-muted)', fontSize: 13 }}>Navegue por grupo e abra uma tela por componente.</p>
-          </div>
-          <Badge variant="ativo">{activeTitle}</Badge>
-        </header>
-
-        <nav style={{ marginTop: 16, background: 'var(--space-bg-darkest)', border: '1px solid var(--space-border-color)', borderRadius: 8, padding: 10 }}>
-          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', paddingBottom: 10, borderBottom: '1px solid var(--space-border-color)' }}>
-            {groups.map((group) => {
-              const active = group.title === activeGroup.title;
-              return (
-                <button
-                  key={group.title}
-                  type="button"
-                  onClick={() => setActiveDoc(group.items[0][0])}
-                  style={{
-                    minHeight: 30,
-                    padding: '6px 11px',
-                    borderRadius: 6,
-                    border: `1px solid ${active ? 'rgba(255,122,26,0.5)' : 'transparent'}`,
-                    background: active ? 'rgba(255,122,26,0.12)' : 'transparent',
-                    color: active ? 'var(--space-orange-primary)' : 'var(--space-text-muted)',
-                    cursor: 'pointer',
-                    fontSize: 11,
-                    fontWeight: 800,
-                    textTransform: 'uppercase',
-                    letterSpacing: 1.1
-                  }}
-                >
-                  {group.title}
-                </button>
-              );
-            })}
-          </div>
-          <div style={{ display: 'flex', gap: 7, flexWrap: 'wrap', paddingTop: 10 }}>
-            {activeGroup.items.map(([id, label]) => {
-              const active = activeDoc === id;
-              return (
-                <button
-                  key={id}
-                  type="button"
-                  onClick={() => setActiveDoc(id)}
-                  style={{
-                    minHeight: 32,
-                    padding: '7px 12px',
-                    borderRadius: 6,
-                    border: `1px solid ${active ? 'rgba(255,122,26,0.5)' : 'var(--space-border-color)'}`,
-                    background: active ? 'var(--space-orange-subtle)' : 'var(--space-bg-card)',
-                    color: active ? 'var(--space-orange-primary)' : 'var(--space-text-grey)',
-                    cursor: 'pointer',
-                    fontSize: 12,
-                    fontWeight: active ? 800 : 650,
-                    fontFamily: 'var(--font-body)'
-                  }}
-                >
-                  {label}
-                </button>
-              );
-            })}
-          </div>
+  const search=w('Buscar componente','Search components','Buscar componente','Rechercher un composant');
+  const found=filter.trim()?groups.flatMap(g=>g.items).filter(([id,name])=>(id+' '+name).toLowerCase().includes(filter.trim().toLowerCase())):activeGroup.items;
+  return <div className="fx-lab">
+    <header className="fx-title"><small>Forge / NUI</small><h1>UI <em>Kit</em></h1>
+      <div className="fx-tabs">{groups.map(group=><a href={'#'+prefix+'uikit/'+group.items[0][0]} key={group.title} aria-current={group===activeGroup?'location':undefined} onClick={()=>setFilter('')}>{group.title}</a>)}</div>
+    </header>
+    <div className="fx-reader">
+      <div className="fx-index">
+        <input type="search" aria-label={search} placeholder={search} value={filter} onChange={e=>setFilter(e.target.value)}/>
+        <nav aria-label={activeGroup.title}>{found.map(([id,name],i)=><a key={id} href={'#'+prefix+'uikit/'+id} aria-current={id===activeDoc?'page':undefined}><small>{String(i+1).padStart(2,'0')}</small>{name}</a>)}
+          <p role="status">{w('Nenhum resultado','No matches','Sin resultados','Aucun résultat')}</p>
         </nav>
       </div>
-
-      <main style={{ minWidth: 0, overflowX: 'hidden' }} aria-label={activeTitle}>
-        {renderDoc()}
-      </main>
+      <div className={'fx-stage '+(grid?'fx-grid':'')} aria-label={activeTitle}>
+        <button className="fx-toggle" aria-pressed={grid} onClick={()=>setGrid(!grid)}>⠿ {w('Grade','Grid','Cuadrícula','Grille')}</button>
+        <div key={activeDoc}>{renderDoc()}</div>
+      </div>
     </div>
-  );
+  </div>
 }

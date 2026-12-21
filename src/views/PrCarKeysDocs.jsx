@@ -1,3 +1,4 @@
+import ResourceArt from '../components/ResourceArt';
 import { useI18n } from '../i18n';
 import LuaCodeBlock from '../components/LuaCodeBlock';
 
@@ -47,7 +48,9 @@ export default function PrCarKeysDocs() {
           </div>
         </div>
 
-        <div className="xt-summary-card crafting-summary-card">
+        <ResourceArt type="keys"/>
+      </header>
+      <div className="xt-summary-card crafting-summary-card">
           <div className="xt-summary-top"><span>KEY</span><strong>PR CARKEYS</strong></div>
           <Info label={pt ? 'Integração central' : 'Core integration'}>PR Bridge</Info>
           <Info label={pt ? 'Tipos de chave' : 'Key types'}>4</Info>
@@ -55,7 +58,6 @@ export default function PrCarKeysDocs() {
           <Info label={pt ? 'Som' : 'Sound'}>PR 3D Sound</Info>
           <Info label={pt ? 'Persistência' : 'Persistence'}>{pt ? 'Banco + State Bags' : 'Database + State Bags'}</Info>
         </div>
-      </header>
 
       <nav className="xt-toc crafting-toc">
         <a href="#carkeys-overview">{pt ? 'Visão geral' : 'Overview'}</a>

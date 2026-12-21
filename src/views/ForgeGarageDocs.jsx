@@ -1,3 +1,4 @@
+import ResourceArt from '../components/ResourceArt';
 import { useI18n } from '../i18n';
 import LuaCodeBlock from '../components/LuaCodeBlock';
 
@@ -47,7 +48,9 @@ export default function ForgeGarageDocs() {
           </div>
         </div>
 
-        <div className="xt-summary-card crafting-summary-card">
+        <ResourceArt type="garage"/>
+      </header>
+      <div className="xt-summary-card crafting-summary-card">
           <div className="xt-summary-top"><span>FG</span><strong>GARAGE</strong></div>
           <Info label={pt ? 'Dependência' : 'Dependency'}>pr_bridge</Info>
           <Info label={pt ? 'Administração' : 'Administration'}>{pt ? 'Criador in-game' : 'In-game creator'}</Info>
@@ -55,7 +58,6 @@ export default function ForgeGarageDocs() {
           <Info label="IPL">{pt ? 'Entradas, elevadores e vagas' : 'Entries, elevators & spots'}</Info>
           <Info label={pt ? 'Veículos' : 'Vehicles'}>{pt ? 'Estado, danos, combustível e identidade' : 'State, damage, fuel & identity'}</Info>
         </div>
-      </header>
 
       <nav className="xt-toc crafting-toc">
         <a href="#garage-overview">{pt ? 'Visão geral' : 'Overview'}</a>

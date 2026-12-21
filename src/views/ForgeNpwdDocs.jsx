@@ -1,3 +1,4 @@
+import ResourceArt from '../components/ResourceArt';
 import { useEffect, useMemo, useState } from 'react';
 import { useI18n } from '../i18n';
 import { npwdCopy, npwdTopics } from '../data/forgeNpwdDocs';
@@ -6,7 +7,7 @@ import examples from '../data/forgeNpwdExamples.json';
 import '../forge-npwd.css';
 
 const readTopic = () => {
-  const id = window.location.hash.replace('#forge-npwd/', '');
+  const id = window.location.hash.split('forge-npwd/').at(-1);
   return npwdTopics.some(topic => topic.id === id) ? id : 'overview';
 };
 
@@ -28,7 +29,7 @@ function CodeBlock({ example, copy }) {
   </div>;
 }
 
-export default function ForgeNpwdDocs() {
+export default function ForgeNpwdDocs({prefix=''}) {
   const { locale } = useI18n();
   const [topicId, setTopicId] = useState(readTopic);
   const [query, setQuery] = useState('');
@@ -49,9 +50,9 @@ export default function ForgeNpwdDocs() {
   const index = npwdTopics.findIndex(topic => topic.id === topicId);
   const topic = npwdTopics[index];
   const apiEntries = npwdApi.filter(api => `${api.name} ${api.signature} ${api.description[locale]}`.toLocaleLowerCase(locale).includes(needle));
-  const navigate = id => { window.location.hash = `forge-npwd/${id}`; setTopicId(id); };
+  const navigate = id => { window.location.hash = `${prefix}forge-npwd/${id}`; setTopicId(id); };
   return <div className="npwd-docs" lang={locale}>
-    <header className="npwd-hero">
+    <header className="npwd-hero"><div>
       <div className="docs-eyebrow"><span className="docs-eyebrow-dot"/>FORGE PROJECT · OPEN SOURCE</div>
       <h1>Forge <span>NPWD</span></h1><p>{copy('lead')}</p>
       <div className="npwd-links">
@@ -62,12 +63,12 @@ export default function ForgeNpwdDocs() {
         )}
         <a className="docs-secondary-button" href="https://projecterror.dev/docs/" target="_blank" rel="noreferrer">{copy('original')} ↗</a>
       </div>
-    </header>
+    </div><ResourceArt type="phone"/></header>
     <div className="npwd-guide-layout">
       <nav className="npwd-toc" aria-label={copy('guide')}>
         <label className="npwd-search"><span>{copy('search')}</span><input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder={copy('search')}/></label>
         {filteredTopics.length === 0 && <p role="status">{copy('noResults')}</p>}
-        {filteredTopics.map(item => <a key={item.id} href={`#forge-npwd/${item.id}`} aria-current={topicId === item.id ? 'page' : undefined}>{item.title[locale]}</a>)}
+        {filteredTopics.map(item => <a key={item.id} href={`#${prefix}forge-npwd/${item.id}`} aria-current={topicId === item.id ? 'page' : undefined}>{item.title[locale]}</a>)}
       </nav>
       <article className="npwd-article">
         <div className="npwd-topic-heading"><span>{String(index + 1).padStart(2, '0')} / {npwdTopics.length}</span><h2>{topic.title[locale]}</h2><p>{topic.lead[locale]}</p></div>

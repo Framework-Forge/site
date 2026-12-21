@@ -1,3 +1,4 @@
+import ResourceArt from '../components/ResourceArt';
 import { useI18n } from '../i18n';
 import LuaCodeBlock from '../components/LuaCodeBlock';
 
@@ -47,7 +48,9 @@ export default function ForgeDocumentDocs() {
           </div>
         </div>
 
-        <div className="xt-summary-card crafting-summary-card">
+        <ResourceArt type="document"/>
+      </header>
+      <div className="xt-summary-card crafting-summary-card">
           <div className="xt-summary-top"><span>DK</span><strong>DOCUMENTO</strong></div>
           <Info label={pt ? 'Dependência' : 'Dependency'}>pr_bridge</Info>
           <Info label={pt ? 'Formatos' : 'Formats'}>Card + A4</Info>
@@ -55,7 +58,6 @@ export default function ForgeDocumentDocs() {
           <Info label={pt ? 'Registro' : 'Registry'}>SQL + metadata snapshot</Info>
           <Info label={pt ? 'Administração' : 'Administration'}>{pt ? 'Painel NUI in-game' : 'In-game NUI panel'}</Info>
         </div>
-      </header>
 
       <nav className="xt-toc crafting-toc">
         <a href="#document-overview">{pt ? 'Visão geral' : 'Overview'}</a>

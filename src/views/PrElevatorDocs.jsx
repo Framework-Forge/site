@@ -1,3 +1,4 @@
+import ResourceArt from '../components/ResourceArt';
 import { useI18n } from '../i18n';
 
 const DOCS = {
@@ -219,7 +220,9 @@ export default function PrElevatorDocs() {
           </div>
         </div>
 
-        <div className="elevator-summary">
+        <ResourceArt type="elevator"/>
+      </header>
+      <div className="elevator-summary">
           <div className="elevator-summary-mark"><span>PR</span><strong>ELEVATOR</strong></div>
           <dl>
             <div><dt>{d.version}</dt><dd>1.1.2</dd></div>
@@ -228,7 +231,6 @@ export default function PrElevatorDocs() {
             <div><dt>{d.locales}</dt><dd>PT-BR · EN · ES · FR</dd></div>
           </dl>
         </div>
-      </header>
 
       <nav className="elevator-toc">
         <a href="#elevator-overview">{d.overview}</a><a href="#elevator-architecture">{d.architecture}</a>

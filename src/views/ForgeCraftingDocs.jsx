@@ -1,3 +1,4 @@
+import ResourceArt from '../components/ResourceArt';
 import { useI18n } from '../i18n';
 import LuaCodeBlock from '../components/LuaCodeBlock';
 
@@ -47,7 +48,9 @@ export default function ForgeCraftingDocs() {
           </div>
         </div>
 
-        <div className="xt-summary-card crafting-summary-card">
+        <ResourceArt type="crafting"/>
+      </header>
+      <div className="xt-summary-card crafting-summary-card">
           <div className="xt-summary-top"><span>FC</span><strong>CRAFTING</strong></div>
           <Info label={pt ? 'Dependência' : 'Dependency'}>pr_bridge</Info>
           <Info label={pt ? 'Administração' : 'Administration'}>{pt ? '100% in-game' : '100% in-game'}</Info>
@@ -55,7 +58,6 @@ export default function ForgeCraftingDocs() {
           <Info label={pt ? 'Receitas' : 'Recipes'}>{pt ? 'Catálogo global + por mesa' : 'Global catalog + per bench'}</Info>
           <Info label={pt ? 'Armas' : 'Weapons'}>{pt ? 'Slots, componentes e pinturas' : 'Slots, components and tints'}</Info>
         </div>
-      </header>
 
       <nav className="xt-toc crafting-toc">
         <a href="#crafting-overview">{pt ? 'Visão geral' : 'Overview'}</a>

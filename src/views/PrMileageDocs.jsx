@@ -1,3 +1,4 @@
+import ResourceArt from '../components/ResourceArt';
 import { useI18n } from '../i18n';
 import LuaCodeBlock from '../components/LuaCodeBlock';
 
@@ -47,7 +48,9 @@ export default function PrMileageDocs() {
           </div>
         </div>
 
-        <div className="xt-summary-card crafting-summary-card">
+        <ResourceArt type="mileage"/>
+      </header>
+      <div className="xt-summary-card crafting-summary-card">
           <div className="xt-summary-top"><span>KM</span><strong>PR MILEAGE</strong></div>
           <Info label={pt ? 'Odômetro' : 'Odometer'}>{pt ? 'Distância física real' : 'Real traveled distance'}</Info>
           <Info label={pt ? 'Sincronização' : 'Synchronization'}>State Bag: vehicleMileage</Info>
@@ -55,7 +58,6 @@ export default function PrMileageDocs() {
           <Info label={pt ? 'Efeitos de desgaste' : 'Wear effects'}>16</Info>
           <Info label={pt ? 'Persistência' : 'Persistence'}>{pt ? 'DB + State Bags + RAM rua' : 'DB + State Bags + street RAM'}</Info>
         </div>
-      </header>
 
       <nav className="xt-toc crafting-toc">
         <a href="#mileage-overview">{pt ? 'Visão geral' : 'Overview'}</a>

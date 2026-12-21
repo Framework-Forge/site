@@ -1,3 +1,4 @@
+import ResourceArt from '../components/ResourceArt';
 import { useI18n } from '../i18n';
 import LuaCodeBlock from '../components/LuaCodeBlock';
 
@@ -47,7 +48,9 @@ export default function ForgeGymDocs() {
           </div>
         </div>
 
-        <div className="xt-summary-card crafting-summary-card">
+        <ResourceArt type="gym"/>
+      </header>
+      <div className="xt-summary-card crafting-summary-card">
           <div className="xt-summary-top"><span>GY</span><strong>GYM</strong></div>
           <Info label={pt ? 'Dependência' : 'Dependency'}>pr_bridge</Info>
           <Info label={pt ? 'Configuração' : 'Configuration'}>{pt ? 'Painel in-game + JSON' : 'In-game panel + JSON'}</Info>
@@ -55,7 +58,6 @@ export default function ForgeGymDocs() {
           <Info label={pt ? 'Equipamentos' : 'Equipment'}>{pt ? 'Catálogo + Gizmo 3D' : 'Catalog + 3D Gizmo'}</Info>
           <Info label={pt ? 'Progressão' : 'Progression'}>{pt ? 'Skills locais configuráveis' : 'Configurable local skills'}</Info>
         </div>
-      </header>
 
       <nav className="xt-toc crafting-toc">
         <a href="#gym-overview">{pt ? 'Visão geral' : 'Overview'}</a>

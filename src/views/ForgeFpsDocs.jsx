@@ -1,3 +1,4 @@
+import ResourceArt from '../components/ResourceArt';
 import { useI18n } from '../i18n';
 import LuaCodeBlock from '../components/LuaCodeBlock';
 
@@ -82,7 +83,9 @@ export default function ForgeFpsDocs() {
           </div>
         </div>
 
-        <div className="xt-summary-card crafting-summary-card">
+        <ResourceArt type="fps"/>
+      </header>
+      <div className="xt-summary-card crafting-summary-card">
           <div className="xt-summary-top"><span>FPS</span><strong>FORGE FPS</strong></div>
           <Info label={pt ? 'Controles' : 'Controls'}>76</Info>
           <Info label={pt ? 'Categorias' : 'Categories'}>10</Info>
@@ -91,7 +94,6 @@ export default function ForgeFpsDocs() {
           <Info label={pt ? 'Callbacks NUI' : 'NUI callbacks'}>8</Info>
           <Info label={pt ? 'Eventos de rede registrados' : 'Registered net events'}>6</Info>
         </div>
-      </header>
 
       <nav className="xt-toc crafting-toc">
         <a href="#fps-overview">{pt ? 'Visão geral' : 'Overview'}</a>

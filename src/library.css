@@ -1,0 +1,63 @@
+/* Full documentation, with the original grouped navigation. */
+.library{display:grid;grid-template-columns:clamp(246px,21vw,296px) minmax(0,1fr);align-items:start}
+.library-body{min-width:0}
+.library-index{
+  position:sticky;top:0;height:calc(100dvh - var(--forge-bar-height));overflow:auto;
+  background:#121216;border-right:1px solid var(--line);padding:0 16px 32px;
+  scrollbar-width:thin;scrollbar-color:#393940 transparent;z-index:7
+}
+.library-search{position:sticky;top:0;background:#121216;z-index:1;padding:26px 0 16px}
+.library-search strong{display:flex;gap:9px;align-items:center;font:700 21px var(--font-heading);letter-spacing:-.04em}
+.library-search svg{color:var(--hot)}
+.library-search input{width:100%;margin-top:20px;border-radius:9px;background:#0c0c10;color:white;border:1px solid #393941;height:44px;padding-inline:11px;font:500 13px var(--font-body)}
+.library-search input:focus-visible{outline:2px solid var(--hot)}
+.library-search input::placeholder{color:#aaaab9}
+.library-index details{border-top:1px solid var(--line);padding:6px 0 10px}
+.library-index summary,.library-index a{display:flex;align-items:center;gap:8px;padding:10px 12px;min-height:39px;font:500 14px/1.4 var(--font-body);cursor:pointer;text-decoration:none;border-radius:8px}
+.library-index summary{font:600 12px/1.5 var(--font-mono);text-transform:uppercase;letter-spacing:.06em;color:#f2f2fa}
+.library-index summary::-webkit-details-marker{display:none}
+.library-index summary::after{content:'+';margin-left:auto;color:var(--hot);font-size:16px}
+.library-index details[open] summary::after{content:'−'}
+.library-index a{padding-left:22px;color:#b8b8c4;overflow-wrap:anywhere}
+.library-index a:hover,.library-index summary:hover{background:#ffffff08;color:#fff}
+.library-index a[aria-current]{background:#ff80131c;color:#ff9b52;box-shadow:inset 3px 0 #ff8024}
+.library-mobile{display:none}
+.library-body .fx-pr-bridge .fx-reader,.library-body .fx-uikit .fx-reader{display:block}
+.library-body .fx-lab .fx-index{display:none}
+.library-body .fx-work .fx-path+div:has(>.xt-toc,>.elevator-toc){display:block}
+.library-body .fx-work :is(.xt-toc,.elevator-toc){
+ display:flex;flex-direction:row;gap:4px;overflow:auto;flex-wrap:nowrap;top:0;padding:8px 0;max-width:100%;
+ border-bottom:1px solid var(--line);scrollbar-width:thin;white-space:nowrap
+}
+.library-body .fx-work :is(.xt-toc,.elevator-toc) a{width:auto;min-width:max-content}
+.library-body .fx-work .fx-path+div:has(>.xt-toc,>.elevator-toc)>section{scroll-margin-top:72px}
+.library-body .legacy-hero h1{font-size:clamp(44px,4.7vw,80px)}
+.library-body .legacy-hero{padding-top:30px}
+.library-body .fx-work .fx-path+div>header h1{font-size:clamp(34px,4vw,70px)}
+.library-body .fx-work .fx-path+div>header:has(.xt-summary-card){grid-template-columns:1fr;gap:20px}
+.library-body .fx-work .fx-path+div>header>.xt-summary-card{margin:0}
+@media(min-width:961px) and (max-width:1250px){
+ .library-body .legacy-hero,.library-body .fx-catalog-head,.library-body .fx-lab .fx-title{display:block}
+ .library-body .fx-stack,.library-body .fx-search{margin-top:25px}
+ .library-body .fx-catalog{grid-template-columns:1fr 1fr}
+ .library-body .fx-deck{width:300px}
+}
+@media(max-width:960px){
+ .library{display:block}
+ .library-mobile{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;height:50px;padding:0 4.5%;background:#15151b;border-bottom:1px solid var(--line);z-index:9}
+ .library-mobile button{display:flex;align-items:center;gap:10px;min-height:44px;background:none;border:none;cursor:pointer;color:white;font:600 14px var(--font-body)}
+ .library-mobile span{color:var(--hot);font-size:20px}
+ .library-mobile small{font:500 12px var(--font-mono);color:var(--soft)}
+ .library-index{display:none;position:fixed;top:calc(var(--forge-bar-height) + 50px);bottom:0;height:auto;width:100%;z-index:8}
+ .library-index.is-open{display:block}
+ .library-search{padding-top:0}
+ .library-search strong{display:none}
+ .library-search input{font-size:16px}
+ .library-index a{min-height:44px}
+ .library-body .fx-work :is(.xt-toc,.elevator-toc){top:50px}
+ .library-body .fx-work .fx-path+div:has(>.xt-toc,>.elevator-toc)>section{scroll-margin-top:122px}
+ .library-body .legacy-page section[id]{scroll-margin-top:54px}
+ .library-body .fx-work .fx-path+div>header h1{font-size:clamp(32px,9vw,60px)}
+ .library-body .fx-lab .fx-index{display:block}
+}
+@media(min-width:1171px) and (max-width:1280px){.fg-row nav{gap:14px;font-size:13px}.fg-row .fg-discord-link{padding-inline:13px}}

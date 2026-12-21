@@ -1,10 +1,28 @@
-import ScreenShareLink from '../components/ScreenShareLink';
-import HubEditions from '../components/HubEditions';
 import { useState } from 'react';
-import ForgeFlame3D from '../components/ForgeFlame3D';
-
-const recipeUrl = 'https://raw.githubusercontent.com/Framework-Forge/txadmin-recipe/main/forge-legacy-txadmin.yaml';
 import { useI18n } from '../i18n';
+
+function LegacyStack() {
+  const { t } = useI18n();
+  const [active, choose] = useState(1);
+  const layers = [['Forge UI Kit','legacyStackUi','#uikit'],['Forge Resources','legacyStackResources','#scripts'],['Forge Core','legacyStackCore','#legacy-framework']];
+  return <div className="fx-stack">
+    <div className="fx-deck">
+      {layers.map(([name], i)=><button key={name} aria-pressed={active===i} onClick={()=>choose(i)}>
+        <svg viewBox="0 0 380 140" aria-hidden="true">
+          <path d="M10 65L190 6 370 65V76L190 137 10 76Z" fill="#19191e" stroke="currentColor"/>
+          <path d="M10 65L190 6 370 65 190 125Z" fill="currentColor" fillOpacity=".17" stroke="currentColor"/>
+          <path d="M42 65L190 17 338 65 190 114Z" fill="none" stroke="currentColor" strokeDasharray="3 5"/>
+          <path d="M190 125V136M50 85l30 10m5 2 6 2" stroke="currentColor" strokeWidth="3"/>
+        </svg>
+        <span>{name}</span>
+      </button>)}
+    </div>
+    <div className="fx-caption" aria-live="polite" key={active}>
+      <a href={layers[active][2]}>{layers[active][0]} ↗</a>
+      <p>{t(layers[active][1])}</p>
+    </div>
+  </div>;
+}
 
 function FeatureIcon({ type }) {
   const paths = {
@@ -22,17 +40,6 @@ function FeatureIcon({ type }) {
 
 export default function ForgeLegacy({ onOpenPrElevator, onOpenForgeCrafting, onOpenForgeGym }) {
   const { t, locale } = useI18n();
-  const [copyStatus, setCopyStatus] = useState({});
-  async function copyRecipe(key, value) {
-    try {
-      await navigator.clipboard.writeText(value);
-      setCopyStatus(prev => ({ ...prev, [key]: 'ok' }));
-    } catch {
-      setCopyStatus(prev => ({ ...prev, [key]: 'error' }));
-    }
-  }
-  const copyLabel = (key, label) => copyStatus[key] === 'ok' ? (locale === 'pt-BR' ? 'Copiado!' : 'Copied!') : copyStatus[key] === 'error' ? (locale === 'pt-BR' ? 'Falha ao copiar' : 'Copy failed') : label;
-
   return (
     <div className="legacy-page">
       <section className="legacy-hero">
@@ -46,8 +53,8 @@ export default function ForgeLegacy({ onOpenPrElevator, onOpenForgeCrafting, onO
           <p className="legacy-hero-lead">{t('legacyProjectLead')}</p>
 
           <div className="legacy-hero-actions">
-            <a className="docs-primary-button" href="#legacy/install" onClick={() => document.getElementById('legacy-install')?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })}>
-              {locale === 'pt-BR' ? 'Baixar Hub ou Advanced' : 'Download Hub or Advanced'}
+            <a className="docs-primary-button" href="#hub">
+              {{'pt-BR':'Abrir Hub',en:'Open Hub',es:'Abrir Hub',fr:'Ouvrir Hub'}[locale]} →
             </a>
             <a
               className="docs-secondary-button"
@@ -69,87 +76,8 @@ export default function ForgeLegacy({ onOpenPrElevator, onOpenForgeCrafting, onO
           </div>
         </div>
 
-        <div className="legacy-hero-card">
-          <div className="legacy-logo-shell">
-            <ForgeFlame3D />
-          </div>
-          <div className="legacy-hero-card-copy">
-            <span>{t('legacyProjectIdentity')}</span>
-            <strong>Forge Legacy</strong>
-            <p>{t('legacyProjectIdentityDesc')}</p>
-          </div>
-        </div>
+        <LegacyStack />
       </section>
-
-
-      <section className="docs-section legacy-install-section" id="legacy-install">
-        <div className="docs-section-heading">
-          <span>↓</span>
-          <div>
-            <p>{locale === 'pt-BR' ? 'Instalação oficial' : 'Official installation'}</p>
-            <h2>{locale === 'pt-BR' ? 'Escolha sua versão do Forge Hub' : 'Choose your Forge Hub edition'}</h2>
-          </div>
-        </div>
-
-        <HubEditions pt={locale === 'pt-BR'} />
-
-        <div className="legacy-tx-option">
-          <article className="legacy-install-card">
-            <div className="legacy-install-card-top">
-              <span className="legacy-install-icon">TX</span>
-              <span className="legacy-install-badge legacy-install-badge--neutral">{locale === 'pt-BR' ? 'Instalação direta' : 'Direct install'}</span>
-            </div>
-            <h3>{locale === 'pt-BR' ? 'Recipe txAdmin' : 'txAdmin Recipe'}</h3>
-            <p>{locale === 'pt-BR'
-              ? 'Para quem prefere o fluxo tradicional do txAdmin usando Remote URL Template e a recipe oficial da Forge Legacy.'
-              : 'For administrators who prefer the traditional txAdmin Remote URL Template flow using the official Forge Legacy recipe.'}</p>
-            <div className="legacy-recipe-url">
-              <label htmlFor="legacy-recipe-address">Remote URL Template</label>
-              <div className="legacy-recipe-row">
-                <input id="legacy-recipe-address" readOnly value={recipeUrl} onFocus={event => event.target.select()} />
-                <button type="button" className="legacy-recipe-copy" onClick={() => copyRecipe('url', recipeUrl)} aria-label={copyLabel('url', locale === 'pt-BR' ? 'Copiar URL' : 'Copy URL')} title={copyLabel('url', locale === 'pt-BR' ? 'Copiar URL' : 'Copy URL')}>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    {copyStatus.url === 'ok' ? <path d="m5 12 4 4L19 6" /> : <><rect x="8" y="8" width="12" height="12" rx="2" /><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" /></>}
-                  </svg>
-                </button>
-              </div>
-              {copyStatus.url && <span className="legacy-recipe-feedback" role="status">{copyLabel('url', '')}</span>}
-            </div>
-          </article>
-        </div>
-
-        <div className="legacy-install-direct">
-          <span>{locale === 'pt-BR' ? 'Links oficiais' : 'Official links'}</span>
-          <ScreenShareLink compact />
-          <a href="https://github.com/Framework-Forge/forge-hub/releases" target="_blank" rel="noreferrer">Forge Hub releases ↗</a>
-          <a href="https://github.com/Framework-Forge/forge-hub-advanced-releases/releases" target="_blank" rel="noreferrer">Forge Hub Advanced releases ↗</a>
-        </div>
-
-        <div className="legacy-hub-detail">
-          <div>
-            <span>FORGE HUB</span>
-            <h3>{locale === 'pt-BR' ? 'Uma central para administrar seu servidor Forge.' : 'One center to manage your Forge server.'}</h3>
-            <p>{locale === 'pt-BR'
-              ? 'O Hub reduz a quantidade de programas separados que o administrador precisa manter abertos e concentra instalação, operação, monitoramento e manutenção.'
-              : 'Hub reduces the number of separate programs administrators need to keep open by centralizing installation, operation, monitoring and maintenance.'}</p>
-          </div>
-          <div className="legacy-hub-feature-grid">
-            {[
-              locale === 'pt-BR' ? 'Criar e configurar projetos Forge' : 'Create and configure Forge projects',
-              locale === 'pt-BR' ? 'Iniciar, parar e reiniciar o FXServer' : 'Start, stop and restart FXServer',
-              locale === 'pt-BR' ? 'Console e comandos em tempo real' : 'Real-time console and commands',
-              locale === 'pt-BR' ? 'Analytics, hitches e jogadores conectados' : 'Analytics, hitches and connected players',
-              locale === 'pt-BR' ? 'Monitorar CPU, RAM, disco e saúde do processo' : 'Monitor CPU, RAM, disk and process health',
-              locale === 'pt-BR' ? 'Auto-Recovery do FXServer' : 'FXServer Auto-Recovery',
-              locale === 'pt-BR' ? 'Gerenciar resources e editar configurações' : 'Manage resources and edit configuration',
-              locale === 'pt-BR' ? 'Loja de scripts Forge e da comunidade' : 'Forge and community script store',
-              locale === 'pt-BR' ? 'Consultar releases e atualizações' : 'Check releases and updates',
-              locale === 'pt-BR' ? 'Instaladores e ferramentas do ambiente FiveM' : 'FiveM environment installers and tools',
-            ].map((feature) => <div key={feature}><span>✓</span><p>{feature}</p></div>)}
-          </div>
-        </div>
-      </section>
-
       <section className="docs-section" id="legacy-framework">
         <div className="docs-section-heading">
           <span>01</span>
@@ -188,7 +116,7 @@ export default function ForgeLegacy({ onOpenPrElevator, onOpenForgeCrafting, onO
         </div>
       </section>
 
-      <section className="docs-section">
+      <section className="docs-section" id="legacy-resources">
         <div className="docs-section-heading">
           <span>02</span>
           <div>
@@ -229,7 +157,7 @@ export default function ForgeLegacy({ onOpenPrElevator, onOpenForgeCrafting, onO
         </div>
       </section>
 
-      <section className="docs-section">
+      <section className="docs-section" id="legacy-catalog">
         <div className="docs-section-heading">
           <span>03</span>
           <div>
@@ -278,7 +206,7 @@ export default function ForgeLegacy({ onOpenPrElevator, onOpenForgeCrafting, onO
         </div>
       </section>
 
-      <section className="docs-section">
+      <section className="docs-section" id="legacy-architecture">
         <div className="docs-section-heading">
           <span>04</span>
           <div>

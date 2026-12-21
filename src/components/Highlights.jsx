@@ -3,10 +3,10 @@ import ScreenShareLink from './ScreenShareLink';
 import './highlights.css';
 
 const labels = {
-  'pt-BR': ['Destaques', 'Novo', 'Baixar'],
-  en: ['Highlights', 'New', 'Download'],
-  es: ['Destacados', 'Nuevo', 'Descargar'],
-  fr: ['À la une', 'Nouveau', 'Télécharger'],
+  'pt-BR': 'Destaques',
+  en: 'Highlights',
+  es: 'Destacados',
+  fr: 'À la une',
 };
 
 function Icon({ name }) {
@@ -20,23 +20,13 @@ function Icon({ name }) {
 
 export default function Highlights() {
   const { locale } = useI18n();
-  const [title, fresh, download] = labels[locale] || labels.en;
-  const repeat = event => {
-    if (window.location.hash === event.currentTarget.hash) {
-      const target = window.location.hash === '#legacy/advanced' ? 'legacy-advanced' : 'legacy-install';
-      document.getElementById(target)?.scrollIntoView({ block: 'start' });
-    }
-  };
+  const title = labels[locale] || labels.en;
   return (
     <nav className="forge-highlights" aria-label={title}>
       <div className="forge-highlights-inner">
         <ScreenShareLink top />
-        <a href="#legacy/install" onClick={repeat} aria-label={download + ' Forge Hub'}>
-          <Icon name="download" /><span><span className="forge-long">Forge </span>Hub</span>
-        </a>
-        <a href="#legacy/advanced" onClick={repeat} aria-label={download + ' Forge Hub Advanced'}>
-          <Icon name="layers" /><span>Advanced</span><small>{fresh}</small>
-        </a>
+        <a href="#hub"><Icon name="download" /> Hub</a>
+        <a href="#scripts"><Icon name="layers" /> Scripts</a>
         <a className="forge-code-link" href="https://github.com/Framework-Forge" target="_blank" rel="noopener noreferrer">
           <Icon name="code" /> GitHub <span aria-hidden="true">↗</span>
         </a>

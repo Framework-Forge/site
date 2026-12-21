@@ -186,7 +186,7 @@ export default function PrBridgeDocs({ topic = 'bridge-overview', onNavigateTopi
       <aside className="bridge-summary">
         <div className="bridge-summary-logo"><b>PR</b><strong>BRIDGE</strong></div>
         <dl>
-          <div><dt>{d.version}</dt><dd>{PR_BRIDGE_SOURCE_VERSION}</dd></div>
+          <div><dt>{{'pt-BR':'Fonte do catálogo',en:'Catalog source',es:'Fuente del catálogo',fr:'Source du catalogue'}[locale]}</dt><dd>{PR_BRIDGE_SOURCE_VERSION}</dd></div>
           <div><dt>{d.calls}</dt><dd>{total}</dd></div>
           <div><dt>{d.contexts}</dt><dd>shared / server / client</dd></div>
           <div><dt>{d.architecture}</dt><dd>standalone + adapters</dd></div>

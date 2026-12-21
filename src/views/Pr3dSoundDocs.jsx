@@ -1,3 +1,4 @@
+import ResourceArt from '../components/ResourceArt';
 import { useI18n } from '../i18n';
 import LuaCodeBlock from '../components/LuaCodeBlock';
 
@@ -47,7 +48,9 @@ export default function Pr3dSoundDocs() {
           </div>
         </div>
 
-        <div className="xt-summary-card crafting-summary-card">
+        <ResourceArt type="sound"/>
+      </header>
+      <div className="xt-summary-card crafting-summary-card">
           <div className="xt-summary-top"><span>3D</span><strong>SOUND</strong></div>
           <Info label={pt ? 'Estado' : 'State'}>{pt ? 'Autoritativo no servidor' : 'Server authoritative'}</Info>
           <Info label={pt ? 'Fontes' : 'Sources'}>{pt ? 'Local, URL, stream e native' : 'Local, URL, stream & native'}</Info>
@@ -55,7 +58,6 @@ export default function Pr3dSoundDocs() {
           <Info label={pt ? 'Attach' : 'Attachment'}>Network ID</Info>
           <Info label={pt ? 'Oclusão' : 'Occlusion'}>{pt ? 'Parede, veículo e interior' : 'Wall, vehicle & interior'}</Info>
         </div>
-      </header>
 
       <nav className="xt-toc crafting-toc">
         <a href="#sound-overview">{pt ? 'Visão geral' : 'Overview'}</a>

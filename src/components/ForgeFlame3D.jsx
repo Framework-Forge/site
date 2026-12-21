@@ -212,7 +212,7 @@ function createProgram(gl, fragmentSource) {
   return program;
 }
 
-export default function ForgeFlame3D() {
+export default function ForgeFlame3D({ paused = false }) {
   const canvasRef = useRef(null);
   const pointer = useRef({ x: 0, y: 0 });
   const target = useRef({ x: 0, y: 0 });
@@ -224,9 +224,12 @@ export default function ForgeFlame3D() {
     const gl = canvas.getContext('webgl', {
       antialias: true,
       alpha: true,
-      premultipliedAlpha: false,
+      premultipliedAlpha: true,
     });
-    if (!gl) return undefined;
+    if (!gl) {
+      canvas.classList.add('flame-fallback');
+      return undefined;
+    }
 
     let surfaceProgram;
     let gridProgram;
@@ -240,9 +243,9 @@ export default function ForgeFlame3D() {
         void main() {
           vec3 normal = normalize(vNormal);
           vec3 viewDirection = normalize(vec3(0.0, 0.0, 4.65) - vPosition);
-          float rim = pow(1.0 - max(dot(normal, viewDirection), 0.0), 2.0);
-          vec3 orange = vec3(1.0, 0.478, 0.102);
-          gl_FragColor = vec4(orange * (0.55 + rim * 0.45), 0.035 + rim * 0.035);
+          float rim = pow(1.0 - abs(dot(normal, viewDirection)), 2.5);
+          vec3 orange = mix(vec3(1.0, 0.19, 0.008), vec3(1.0, 0.54, 0.09), rim);
+          gl_FragColor = vec4(orange, 0.085 + rim * 0.52);
         }
       `);
 
@@ -254,15 +257,15 @@ export default function ForgeFlame3D() {
         void main() {
           vec3 normal = normalize(vNormal);
           vec3 viewDirection = normalize(vec3(0.0, 0.0, 4.65) - vPosition);
-          float facing = 0.55 + max(dot(normal, viewDirection), 0.0) * 0.45;
-          float rim = pow(1.0 - max(dot(normal, viewDirection), 0.0), 2.2);
-          vec3 orange = vec3(1.0, 0.478, 0.102);
-          vec3 highlight = vec3(1.0, 0.72, 0.38);
-          vec3 color = mix(orange, highlight, rim * 0.45);
-          gl_FragColor = vec4(color * facing, 0.90);
+          float rim = pow(1.0 - abs(dot(normal, viewDirection)), 1.8);
+          float light = smoothstep(-0.8, 1.0, vPosition.y - 0.5*vPosition.x);
+          vec3 orange = vec3(1.0, 0.29 + 0.22 * light, 0.035);
+          vec3 color = mix(orange, vec3(1.0,0.82,0.45), rim * 0.85);
+          gl_FragColor = vec4(color, 0.97);
         }
       `);
     } catch (error) {
+      canvas.classList.add('flame-fallback');
       console.error('[ForgeFlame3D]', error);
       return undefined;
     }
@@ -297,12 +300,12 @@ export default function ForgeFlame3D() {
 
     gl.enable(gl.DEPTH_TEST);
     gl.enable(gl.BLEND);
-    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     gl.clearColor(0, 0, 0, 0);
 
     const resize = () => {
       const rect = canvas.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       const width = Math.max(1, Math.floor(rect.width * dpr));
       const height = Math.max(1, Math.floor(rect.height * dpr));
       if (canvas.width !== width || canvas.height !== height) {
@@ -350,7 +353,7 @@ export default function ForgeFlame3D() {
     const draw = (now) => {
       resize();
 
-      const t = reduced.matches ? 0 : (now - start) / 1000;
+      const t = paused || reduced.matches ? 0 : (now - start) / 1000;
       pointer.current.x += (target.current.x - pointer.current.x) * 0.045;
       pointer.current.y += (target.current.y - pointer.current.y) * 0.045;
 
@@ -377,7 +380,7 @@ export default function ForgeFlame3D() {
       gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, lineBuffer);
       gl.drawElements(gl.LINES, geometry.lineIndices.length, gl.UNSIGNED_SHORT, 0);
 
-      if (!reduced.matches && visible) frame = requestAnimationFrame(draw);
+      if (!paused && !reduced.matches && visible) frame = requestAnimationFrame(draw);
     };
 
     const refresh = () => {
@@ -407,7 +410,7 @@ export default function ForgeFlame3D() {
       gl.deleteProgram(surfaceProgram);
       gl.deleteProgram(gridProgram);
     };
-  }, []);
+  }, [paused]);
 
   return (
     <div className="forge-flame-stage forge-flame-stage--volume forge-flame-stage--wire" aria-label="Interactive 3D Forge flame grid">
