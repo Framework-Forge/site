@@ -2,7 +2,10 @@ import { useRef, useState } from 'react';
 import { useI18n } from '../i18n';
 import { Arrow, DiscordIcon } from './ForgeNav';
 import flame from '../assets/forge_legacy_logo.png';
-import forgie from '../assets/boxie.png';
+import forgieNeon from '../assets/forgie-neon.png';
+import forgieNatal from '../assets/forgie-natal.png';
+
+const forgie = new Date().getMonth() === 11 ? forgieNatal : forgieNeon;
 
 const invite = 'https://discord.gg/BWAMM4u2uV';
 const channels = ['comece-aqui', 'instalar-forge', 'support-chat', 'create-ticket'];
@@ -81,7 +84,7 @@ function TicketDraft({subject, locale}) {
 
 function Post({name, mine, children}) {
   return <div className="fg-post">
-    {mine ? <span className="fg-local" aria-hidden="true">&lt;/&gt;</span> : <img src={forgie} alt="" loading="lazy"/>}
+    {mine ? <span className="fg-local" aria-hidden="true">&lt;/&gt;</span> : <span className="fg-avatar"><img src={forgie} alt="" loading="lazy" decoding="async"/></span>}
     <div><strong>{name}</strong>{!mine && <small>BOT</small>}<p>{children}</p></div>
   </div>;
 }
@@ -129,7 +132,7 @@ export default function ForgeCommunity({onKit,onScripts,onLegacy}) {
           {channels.map((name,i)=><button type="button" key={name} aria-pressed={channel===i} onClick={()=>select(i)}><span>#</span>{name}</button>)}
         </div>
         <div className="fg-thread">
-          <div className="fg-banner" aria-hidden="true"><div>FORGE<small>PROJECT</small></div><img src={forgie} alt="" loading="lazy"/></div>
+          <div className="fg-banner" aria-hidden="true"><div>FORGE<small>PROJECT</small></div><img src={forgie} alt="" loading="lazy" decoding="async"/></div>
           <div className="fg-dialog" key={channel} tabIndex={-1} ref={thread} role="group" aria-label={channels[channel]}>
             <div aria-live="polite" aria-atomic="true">
               <Post name="Forgie">{prompt}</Post>
