@@ -42,7 +42,8 @@
 .docs-home .forge-flame-stage {width:min(108%,64svh,620px);min-width:min(100%,490px);position:absolute;aspect-ratio:1;background:none;border:0;box-shadow:none;overflow:visible}
 .docs-home .forge-flame-stage::after,.docs-home .forge-flame-grid {display:none}
 .docs-home .forge-flame-stage .forge-flame-canvas {scale:1.30;filter:drop-shadow(0 0 9px #ff690456) drop-shadow(0 0 35px #ff550029);cursor:crosshair;clip-path:circle(34%)}
-.flame-fallback {background:url('./assets/forge_legacy_logo.png') center/38% auto no-repeat}
+@keyframes fg-flame-glow {from{opacity:.8}to{opacity:1}}
+.docs-home .flame-fallback {animation:fg-flame-glow 2.5s ease-in-out infinite alternate!important;background:url('./assets/forge_legacy_logo.png') center/38% auto no-repeat}
 .fg-embers,.fg-orbits {position:absolute;pointer-events:none;inset:0 -6%;z-index:-1;opacity:.85}
 .fg-embers i {position:absolute;width:2px;height:2px;animation:fg-spark 6s linear infinite;border-radius:100%;background:#ff9a41;box-shadow:0 0 7px 1px #f7660a}
 .fg-embers i:nth-child(even){width:1px;height:6px;rotate:30deg}
@@ -55,8 +56,6 @@
 .fg-orbits i:last-child{width:78%;transform:rotateZ(-25deg) rotateX(22deg);border-style:dashed;opacity:.34}
 .fg-orbits i:last-child::after{display:none}
 @keyframes fg-spin {to{transform:rotate(360deg)}}
-.fg-motion {position:absolute;bottom:0;right:0;z-index:2;border:1px solid #ffffff29;display:grid;place-items:center;color:#d9d4d1;width:40px;height:40px;border-radius:50%;background:#121215;cursor:pointer}
-.fg-motion:hover {border-color:#ff7a1a;color:#ff7a1a}
 .forge-landing .forge-highlights {position:relative;inset:auto;height:76px;background:linear-gradient(90deg,transparent,#ffffff04,transparent);z-index:1;border-block:1px solid #ffffff1f;padding:0}
 .forge-landing .forge-highlights-inner {max-width:none;justify-content:space-between;gap:0}
 .forge-landing .forge-highlights a {flex:1;gap:10px;justify-content:center;position:relative;font-size:14px;color:#dedee5;margin:0;padding:0;background:none;box-shadow:none}
@@ -188,7 +187,6 @@
   .forge-landing .docs-eyebrow{font-size:10px}
   .forge-landing .docs-hero-visual {order:0;height:clamp(244px,75vw,340px);translate:none;margin:8px auto;width:100%;max-width:395px}
   .docs-home .forge-flame-stage{width:87%}
-  .fg-motion{bottom:3px}
   .forge-landing .docs-hero--forge::after{mask-image:radial-gradient(ellipse 70% 38% at 50% 71%,black,transparent)}
   .forge-landing .forge-highlights {height:auto}
   .forge-landing .forge-highlights-inner {display:grid;grid-template-columns:1fr 1fr}
@@ -231,8 +229,6 @@
   .fg-channel-list button {font-size:11px;padding-inline:4px}
   .fg-options button{font-size:12px;padding-inline:9px}
 }
-.fg-paused *,.fg-paused *::after{animation:none!important;transition:none!important}
-.forge-landing .docs-content:has(.fg-paused){scroll-behavior:auto}
 @media(prefers-reduced-motion:reduce){
   .docs-layout *,.docs-layout *::before,.docs-layout *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }

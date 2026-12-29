@@ -212,7 +212,7 @@ function createProgram(gl, fragmentSource) {
   return program;
 }
 
-export default function ForgeFlame3D({ paused = false }) {
+export default function ForgeFlame3D() {
   const canvasRef = useRef(null);
   const pointer = useRef({ x: 0, y: 0 });
   const target = useRef({ x: 0, y: 0 });
@@ -353,16 +353,17 @@ export default function ForgeFlame3D({ paused = false }) {
     const draw = (now) => {
       resize();
 
-      const t = paused || reduced.matches ? 0 : (now - start) / 1000;
+      const t = (now - start) / 1000;
+      const amplitude = reduced.matches ? 0.18 : 1;
       pointer.current.x += (target.current.x - pointer.current.x) * 0.045;
       pointer.current.y += (target.current.y - pointer.current.y) * 0.045;
 
       const rect = canvas.getBoundingClientRect();
       const aspect = Math.max(0.001, rect.width / rect.height);
 
-      const rx = -0.08 + pointer.current.y + Math.sin(t * 0.42) * 0.035;
-      const ry = 0.12 + pointer.current.x + Math.sin(t * 0.34) * 0.22;
-      const rz = Math.sin(t * 0.27) * 0.018;
+      const rx = -0.08 + pointer.current.y + Math.sin(t * 0.42) * 0.035 * amplitude;
+      const ry = 0.12 + pointer.current.x + Math.sin(t * 0.34) * 0.22 * amplitude;
+      const rz = Math.sin(t * 0.27) * 0.018 * amplitude;
 
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
 
@@ -380,7 +381,7 @@ export default function ForgeFlame3D({ paused = false }) {
       gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, lineBuffer);
       gl.drawElements(gl.LINES, geometry.lineIndices.length, gl.UNSIGNED_SHORT, 0);
 
-      if (!paused && !reduced.matches && visible) frame = requestAnimationFrame(draw);
+      if (visible) frame = requestAnimationFrame(draw);
     };
 
     const refresh = () => {
@@ -392,14 +393,12 @@ export default function ForgeFlame3D({ paused = false }) {
       refresh();
     });
     observer.observe(canvas);
-    reduced.addEventListener('change', refresh);
     window.addEventListener('resize', refresh);
     refresh();
 
     return () => {
       cancelAnimationFrame(frame);
       observer.disconnect();
-      reduced.removeEventListener('change', refresh);
       window.removeEventListener('resize', refresh);
       canvas.removeEventListener('pointermove', onMove);
       canvas.removeEventListener('pointerleave', onLeave);
@@ -410,7 +409,7 @@ export default function ForgeFlame3D({ paused = false }) {
       gl.deleteProgram(surfaceProgram);
       gl.deleteProgram(gridProgram);
     };
-  }, [paused]);
+  }, []);
 
   return (
     <div className="forge-flame-stage forge-flame-stage--volume forge-flame-stage--wire" aria-label="Interactive 3D Forge flame grid">
